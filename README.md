@@ -36,6 +36,16 @@ cat subdomains.txt urls.txt endpoints.txt | haklistgen | anew wordlist.txt;
 
 This would save subdomains to `subdomains.txt`, then save httpx output to `urls.txt`, then crawl each url and save the hakrawler output to `endpoints.txt`, then fetch every URL in `endpoints.txt` and make a wordlist out of it, concatenating all of the wordlists to `wordlist.txt`. Then it takes all of the subdomains and urls, and adds words out of the words in those too.
 
+# Flags
+
+`-min-len` sets the minimum token length. The default `0` keeps every token, matching the original behaviour.
+
+`-max-len` sets the maximum token length. The default `0` means there is no maximum, matching the original behaviour.
+
+```
+curl https://example.com/app.js | haklistgen -min-len 4 -max-len 32
+```
+
 ---
 
 Built by [hakluke](https://hakluke.com) (Luke Stephens), founder and CEO of [Haksec](https://haksec.io), a group of cybersecurity companies:
